@@ -2,7 +2,6 @@ import { Router } from 'express';
 import { query } from '../db/pool.js';
 import { signToken } from '../middleware/auth.js';
 import { authCodeLimiter } from '../middleware/rateLimit.js';
-import { config } from '../config.js';
 import { isValidKzPhone, normalizePhone } from '../utils/validation.js';
 
 const router = Router();
@@ -26,9 +25,8 @@ router.post('/send-code', authCodeLimiter, async (req, res) => {
       [phone, code, expiresAt],
     );
 
-    if (config.nodeEnv === 'development') {
-      console.log(`[OTP] ${phone} → ${code}`);
-    }
+    // SMS-шлюз пока не подключён — код в логах сервера (Render → Logs)
+    console.log(`[OTP] ${phone} → ${code}`);
 
     return res.json({ ok: true, message: 'Код отправлен' });
   } catch (err) {

@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { config } from './config.js';
 import { pool } from './db/pool.js';
+import { ensureSchema } from './db/ensureSchema.js';
 import { apiLimiter } from './middleware/rateLimit.js';
 import authRoutes from './routes/auth.js';
 import jobsRoutes from './routes/jobs.js';
@@ -39,6 +40,21 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Internal server error' });
 });
 
-app.listen(config.port, () => {
-  console.log(`TWork API running on http://localhost:${config.port}`);
+async function start() {
+  try {
+    await ensureSchema();
+    console.log('Database schema ready');
+  } catch (err) {
+    console.error('Database schema init failed:', err);
+    process.exit(1);
+  }
+
+  app.listen(config.port, () => {
+    console.log(`TWork API running on port ${config.port}`);
+  });
+}
+
+start().catch((err) => {
+  console.error('Failed to start API:', err);
+  process.exit(1);
 });
