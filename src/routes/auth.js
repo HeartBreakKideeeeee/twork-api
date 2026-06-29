@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { query } from '../db/pool.js';
 import { signToken } from '../middleware/auth.js';
 import { authCodeLimiter } from '../middleware/rateLimit.js';
-import { isValidKzPhone, normalizePhone } from '../utils/validation.js';
+import { isValidKzPhone, normalizePhone, userToClient } from '../utils/validation.js';
 
 const router = Router();
 
@@ -73,12 +73,7 @@ router.post('/verify-code', async (req, res) => {
 
     return res.json({
       token,
-      user: {
-        id: user.id,
-        phone: user.phone,
-        name: user.name,
-        city: user.city,
-      },
+      user: userToClient(user),
     });
   } catch (err) {
     console.error(err);

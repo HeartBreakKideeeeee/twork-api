@@ -5,7 +5,12 @@ import { pool } from './pool.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+async function runSqlFile(filename) {
+  const sql = fs.readFileSync(path.join(__dirname, filename), 'utf8');
+  await pool.query(sql);
+}
+
 export async function ensureSchema() {
-  const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
-  await pool.query(schema);
+  await runSqlFile('schema.sql');
+  await runSqlFile('migrations/002_features.sql');
 }

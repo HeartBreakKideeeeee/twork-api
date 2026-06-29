@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS users (
   phone VARCHAR(20) UNIQUE NOT NULL,
   name VARCHAR(100) DEFAULT 'Пользователь TWork',
   city VARCHAR(100) DEFAULT 'Казахстан',
+  profile_completed BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
@@ -25,9 +26,12 @@ CREATE TABLE IF NOT EXISTS jobs (
   title VARCHAR(200) NOT NULL,
   description TEXT DEFAULT '',
   city VARCHAR(100) NOT NULL,
+  category VARCHAR(100) NOT NULL DEFAULT '',
+  employment_type VARCHAR(50) NOT NULL DEFAULT '',
   execution_time VARCHAR(120) NOT NULL,
   payout INTEGER NOT NULL CHECK (payout > 0),
   phone VARCHAR(20) NOT NULL,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

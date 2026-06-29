@@ -38,16 +38,30 @@ export function parsePayout(input) {
   return num;
 }
 
+export function userToClient(row) {
+  return {
+    id: row.id,
+    phone: row.phone,
+    name: row.name,
+    city: row.city,
+    profileCompleted: Boolean(row.profile_completed),
+    createdAt: row.created_at,
+  };
+}
+
 export function jobToClient(row, { maskPhoneNumber = true } = {}) {
   return {
     id: row.id,
     title: row.title,
     description: row.description || '',
     city: row.city,
+    category: row.category || '',
+    employmentType: row.employment_type || '',
     executionTime: row.execution_time,
     payout: formatPayout(row.payout),
     payoutAmount: row.payout,
     phone: maskPhoneNumber ? maskPhone(row.phone) : row.phone,
+    isActive: row.is_active !== false,
     createdAt: row.created_at,
     userId: row.user_id,
   };
